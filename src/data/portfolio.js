@@ -1,204 +1,818 @@
-export const DOMAINS = [
-  { id: "all", label: "Все системы", color: "#161614" },
-  { id: "devops", label: "DevOps & Сети", color: "#1d4ed8" },
-  { id: "frontend", label: "Web & Frontend", color: "#0f766e" },
-  { id: "backend", label: "Backend & Автоматизация", color: "#b45309" },
-  { id: "iot", label: "IoT & Инженерия", color: "#57534e" },
-];
+export const LANGS = ["ru", "kk", "en"];
 
-export const SPEC_RAIL = [
-  { key: "Роль", value: "Fullstack · DevOps · Системы безопасности" },
-  { key: "Экосистема", value: "nrty.dev", href: "https://nrty.dev" },
-  { key: "Локация", value: "Алматы, Казахстан (UTC+5)" },
-  { key: "Формат", value: "Удалённо / Алматы / Проекты" },
-  { key: "GitHub", value: "github.com/Yeeerniyaz", href: "https://github.com/Yeeerniyaz" },
-];
+export const LANG_LABELS = {
+  ru: "RU",
+  kk: "ҚАЗ",
+  en: "EN",
+};
 
-export const PROJECTS = [
-  {
-    id: "castbox",
-    index: "01",
-    title: "CastBox",
-    category: "Remote Access",
-    domainKey: "devops",
-    year: "2026",
-    status: "LIVE",
-    summary:
-      "Собственный сервис удалённого доступа для Windows, Linux и Android. Self-hosted инфраструктура на Ubuntu, Docker, Nginx, Headscale mesh-сети и Cloudflare Tunnel.",
-    architecture:
-      "Независимый relay и rendezvous-сервер, приватная mesh-сеть на Headscale, автоматическая генерация PDF-инструкций и рассылка через корпоративный SMTP.",
-    tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
-    href: "https://castbox.nrty.dev",
-    domain: "castbox.nrty.dev",
-  },
-  {
-    id: "nrty-portal",
-    index: "02",
-    title: "NRTY Portal",
-    category: "Infrastructure",
-    domainKey: "devops",
-    year: "2026",
-    status: "LIVE",
-    summary:
-      "Единый инженерный портал и доменная инфраструктура с корпоративной почтой, Cloudflare Zero Trust и централизованным деплоем сервисов.",
-    architecture:
-      "Маршрутизация сервисов через Cloudflare Tunnel без открытых портов на сервере, доменная почта @nrty.dev с маршрутизацией и единый индекс проектов.",
-    tags: ["HTML / CSS", "Nginx", "Cloudflare", "Docker"],
-    href: "https://nrty.dev",
-    domain: "nrty.dev",
-  },
-  {
-    id: "procam",
-    index: "03",
-    title: "ProCam / ProElectric",
-    category: "Web & Automation",
-    domainKey: "backend",
-    year: "2025–2026",
-    status: "LIVE",
-    summary:
-      "Веб-платформа и автоматизация заявок для монтажа видеонаблюдения, СКУД и электромонтажных работ в Алматы.",
-    architecture:
-      "Фронтенд с расчётом типовых конфигураций, бэкенд-приём заявок и мгновенная доставка уведомлений инженерам через Telegram Bot API.",
-    tags: ["React", "Node.js", "Telegram API", "Docker"],
-    href: "https://procam.nrty.dev",
-    domain: "procam.nrty.dev",
-  },
-  {
-    id: "royal-banners",
-    index: "04",
-    title: "Royal Banners",
-    category: "Web & Catalog",
-    domainKey: "frontend",
-    year: "2025–2026",
-    status: "LIVE",
-    summary:
-      "Корпоративный сайт и каталог наружной рекламы и баннерного производства с быстрым расчётом и заявками через WhatsApp.",
-    architecture:
-      "Лёгкий клиентский SPA без зависимости от бэкенд-сервера, цветовая маркировка форматов печати и прямая передача параметров заказа в WhatsApp.",
-    tags: ["React", "Vite", "CSS", "WhatsApp API"],
-    href: "https://banners.nrty.dev",
-    domain: "banners.nrty.dev",
-  },
-  {
-    id: "dropit",
-    index: "05",
-    title: "DropIt Cloud",
-    category: "Web App",
-    domainKey: "backend",
-    year: "2024",
-    status: "GIT",
-    summary:
-      "Облачное хранилище файлов с авторизацией, структурой папок и публичными ссылками для обмена документами.",
-    architecture:
-      "JWT-авторизация, загрузка и каталогизация файлов, управление состоянием в Redux и REST API на Express + MongoDB.",
-    tags: ["MongoDB", "Express", "React", "Redux"],
-    href: "https://github.com/Yeeerniyaz/dropit",
-    domain: "github.com/Yeeerniyaz/dropit",
-  },
-  {
-    id: "smart-mirror",
-    index: "06",
-    title: "Smart Mirror & Wiren Board",
-    category: "IoT & Hardware",
-    domainKey: "iot",
-    year: "2024–2025",
-    status: "R&D",
-    summary:
-      "Кастомный интерфейс умного зеркала на React/Electron и локальная автоматизация умного дома без облачной зависимости.",
-    architecture:
-      "Обмен телеметрией и управление реле через локальный MQTT-брокер на промышленном контроллере Wiren Board.",
-    tags: ["Linux", "Electron", "Wiren Board", "MQTT"],
-    href: null,
-    domain: "R&D · Local Hardware",
-  },
-];
+export const DOMAIN_COLORS = {
+  all: "#161614",
+  devops: "#1d4ed8",
+  frontend: "#0f766e",
+  backend: "#b45309",
+  iot: "#57534e",
+};
 
-export const SKILLS = [
-  {
-    code: "01",
-    domainKey: "frontend",
-    color: "#0f766e",
-    group: "Frontend",
-    items: ["React", "TypeScript", "Vite", "HTML5 / CSS3", "Адаптивная вёрстка"],
+export const CONTENT = {
+  ru: {
+    pageTitle: "Ернияз Талғатұлы — Fullstack, DevOps & Инженер систем | NRTY",
+    navAria: "Основная навигация",
+    langAria: "Выбор языка",
+    nav: {
+      projects: "Проекты",
+      stack: "Стек",
+      experience: "Опыт",
+      contacts: "Контакты",
+    },
+    statusPill: "АЛМАТЫ · ОТКРЫТ К ПРОЕКТАМ",
+    hero: {
+      aria: "Вводная информация",
+      kicker: "ИНЖЕНЕРНАЯ МОНОГРАФИЯ · FULLSTACK · LINUX / DEVOPS · CCTV / IOT",
+      title: "Ернияз Талғатұлы",
+      lead: "Fullstack-разработчик и системный инженер в Алматы. Проектирую веб-приложения, self-hosted инфраструктуру и физические сети — от React и Python до Docker, Headscale и систем безопасности.",
+      ctaTelegram: "Написать в Telegram →",
+      copiedEmail: "Скопировано: yerniyaz@nrty.dev",
+      githubLabel: "GitHub ↗",
+      videoBadge: "NRTY · LIVE INFRASTRUCTURE",
+      videoPause: "Пауза фона",
+      videoPlay: "Включить фон",
+    },
+    specRail: {
+      aria: "Спецификация профиля",
+      label: "ПАСПОРТ СПЕЦИАЛИСТА",
+      items: [
+        { key: "Роль", value: "Fullstack · DevOps · Системы безопасности" },
+        { key: "Экосистема", value: "nrty.dev", href: "https://nrty.dev" },
+        { key: "Локация", value: "Алматы, Казахстан (UTC+5)" },
+        { key: "Формат", value: "Удалённо / Алматы / Проекты" },
+        { key: "GitHub", value: "github.com/Yeeerniyaz", href: "https://github.com/Yeeerniyaz" },
+      ],
+      note: "Все перечисленные проекты работают в продакшене или открыты в репозитории GitHub. Объединяю разработку софта и реальную инженерную эксплуатацию.",
+    },
+    projectsSection: {
+      kicker: "01 / РЕЕСТР СИСТЕМ",
+      title: "Введённые проекты",
+      filterAria: "Фильтр проектов по домену",
+      showDetails: "Архитектура",
+      hideDetails: "Скрыть детали",
+      domains: [
+        { id: "all", label: "Все системы", color: "#161614" },
+        { id: "devops", label: "DevOps & Сети", color: "#1d4ed8" },
+        { id: "frontend", label: "Web & Frontend", color: "#0f766e" },
+        { id: "backend", label: "Backend & Автоматизация", color: "#b45309" },
+        { id: "iot", label: "IoT & Инженерия", color: "#57534e" },
+      ],
+      items: [
+        {
+          id: "castbox",
+          index: "01",
+          title: "CastBox",
+          category: "Remote Access",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Собственный сервис удалённого доступа для Windows, Linux и Android. Self-hosted инфраструктура на Ubuntu, Docker, Nginx, Headscale mesh-сети и Cloudflare Tunnel.",
+          architecture:
+            "Независимый relay и rendezvous-сервер, приватная mesh-сеть на Headscale, автоматическая генерация PDF-инструкций и рассылка через корпоративный SMTP.",
+          tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
+          href: "https://castbox.nrty.dev",
+          domain: "castbox.nrty.dev",
+        },
+        {
+          id: "nrty-portal",
+          index: "02",
+          title: "NRTY Portal",
+          category: "Infrastructure",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Единый инженерный портал и доменная инфраструктура с корпоративной почтой, Cloudflare Zero Trust и централизованным деплоем сервисов.",
+          architecture:
+            "Маршрутизация сервисов через Cloudflare Tunnel без открытых портов на сервере, доменная почта @nrty.dev с маршрутизацией и единый индекс проектов.",
+          tags: ["HTML / CSS", "Nginx", "Cloudflare", "Docker"],
+          href: "https://nrty.dev",
+          domain: "nrty.dev",
+        },
+        {
+          id: "procam",
+          index: "03",
+          title: "ProCam / ProElectric",
+          category: "Web & Automation",
+          domainKey: "backend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Веб-платформа и автоматизация заявок для монтажа видеонаблюдения, СКУД и электромонтажных работ в Алматы.",
+          architecture:
+            "Фронтенд с расчётом типовых конфигураций, бэкенд-приём заявок и мгновенная доставка уведомлений инженерам через Telegram Bot API.",
+          tags: ["React", "Node.js", "Telegram API", "Docker"],
+          href: "https://procam.nrty.dev",
+          domain: "procam.nrty.dev",
+        },
+        {
+          id: "royal-banners",
+          index: "04",
+          title: "Royal Banners",
+          category: "Web & Catalog",
+          domainKey: "frontend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Корпоративный сайт и каталог наружной рекламы и баннерного производства с быстрым расчётом и заявками через WhatsApp.",
+          architecture:
+            "Лёгкий клиентский SPA без зависимости от бэкенд-сервера, цветовая маркировка форматов печати и прямая передача параметров заказа в WhatsApp.",
+          tags: ["React", "Vite", "CSS", "WhatsApp API"],
+          href: "https://banners.nrty.dev",
+          domain: "banners.nrty.dev",
+        },
+        {
+          id: "dropit",
+          index: "05",
+          title: "DropIt Cloud",
+          category: "Web App",
+          domainKey: "backend",
+          year: "2024",
+          status: "GIT",
+          summary:
+            "Облачное хранилище файлов с авторизацией, структурой папок и публичными ссылками для обмена документами.",
+          architecture:
+            "JWT-авторизация, загрузка и каталогизация файлов, управление состоянием в Redux и REST API на Express + MongoDB.",
+          tags: ["MongoDB", "Express", "React", "Redux"],
+          href: "https://github.com/Yeeerniyaz/dropit",
+          domain: "github.com/Yeeerniyaz/dropit",
+        },
+        {
+          id: "smart-mirror",
+          index: "06",
+          title: "Smart Mirror & Wiren Board",
+          category: "IoT & Hardware",
+          domainKey: "iot",
+          year: "2024–2025",
+          status: "R&D",
+          summary:
+            "Кастомный интерфейс умного зеркала на React/Electron и локальная автоматизация умного дома без облачной зависимости.",
+          architecture:
+            "Обмен телеметрией и управление реле через локальный MQTT-брокер на промышленном контроллере Wiren Board.",
+          tags: ["Linux", "Electron", "Wiren Board", "MQTT"],
+          href: null,
+          domain: "R&D · Local Hardware",
+        },
+      ],
+    },
+    infraSection: {
+      kicker: "02 / СРЕДА ЭКСПЛУАТАЦИИ",
+      title: "Железо, сети и продакшн-контур",
+      lead: "Проекты не останавливаются на макете или localhost. Полный цикл включает сборку контейнеров, туннелирование без открытых портов, приватные mesh-сети и физический монтаж на объектах.",
+      imageAlt: "Матовая серверная стойка с патч-панелью и кабельной разводкой",
+      caption: "SELF-HOSTED LAB · UBUNTU / DOCKER / HEADSCALE / CLOUDFLARE ZERO TRUST",
+      specs: [
+        { code: "NET", label: "Cloudflare Zero Trust", detail: "Публикация сервисов через защищённый туннель без проброса портов" },
+        { code: "VPN", label: "Headscale / WireGuard", detail: "Собственный координатор mesh-сети между VPS, локальным сервером и клиентами" },
+        { code: "OPS", label: "Docker & Nginx", detail: "Изолированные контейнеры, воспроизводимые сборки и единый reverse-proxy" },
+        { code: "HW", label: "CCTV, СКУД & Wiren Board", detail: "Физический монтаж, слаботочные сети, локальный MQTT и диагностика объектов" },
+      ],
+    },
+    stackSection: {
+      kicker: "03 / КОМПЕТЕНЦИИ",
+      title: "Технический стек по доменам",
+      skills: [
+        {
+          code: "01",
+          domainKey: "frontend",
+          color: "#0f766e",
+          group: "Frontend",
+          items: ["React", "TypeScript", "Vite", "HTML5 / CSS3", "Адаптивная вёрстка"],
+        },
+        {
+          code: "02",
+          domainKey: "backend",
+          color: "#b45309",
+          group: "Backend & Bots",
+          items: ["Node.js", "Express", "Python", "PostgreSQL", "MongoDB", "Telegram API"],
+        },
+        {
+          code: "03",
+          domainKey: "devops",
+          color: "#1d4ed8",
+          group: "DevOps & Сети",
+          items: ["Ubuntu Linux", "Docker", "Nginx", "Cloudflare Tunnel", "Headscale / VPN", "TCP/IP"],
+        },
+        {
+          code: "04",
+          domainKey: "iot",
+          color: "#57534e",
+          group: "Инженерия & IoT",
+          items: ["Видеонаблюдение (CCTV)", "СКУД", "Электромонтаж", "Слаботочные сети", "Wiren Board"],
+        },
+      ],
+    },
+    experienceSection: {
+      kicker: "04 / ХРОНОЛОГИЯ",
+      title: "Опыт работы",
+      items: [
+        {
+          period: "2026 — н.в.",
+          role: "NRTY & Частная инженерная практика",
+          location: "Алматы / Удалённо",
+          detail:
+            "Разработка и поддержка CastBox и веб-проектов на nrty.dev. Монтаж систем видеонаблюдения, электромонтаж, настройка локальных сетей и удалённого доступа в Алматы.",
+        },
+        {
+          period: "2024 — 2026",
+          role: "ТОО «ВУШ КЗ» (Whoosh) & коммерческая разработка",
+          location: "Алматы",
+          detail:
+            "Техническое обслуживание и диагностика электротранспорта. Параллельная разработка веб-приложений, CRM-панелей и Telegram-ботов под задачи малого бизнеса.",
+        },
+        {
+          period: "2022 — 2024",
+          role: "Старт в веб-разработке и IoT",
+          location: "Алматы",
+          detail:
+            "Профильные курсы веб-разработки, изучение JavaScript/React/Node.js, администрирование Linux-серверов и проекты на базе локального умного дома.",
+        },
+      ],
+    },
+    contactsSection: {
+      kicker: "05 / ПРЯМАЯ СВЯЗЬ",
+      title: "Контакты для проектов и найма",
+      copy: "Копировать",
+      copied: "Скопировано",
+      copyPrompt: "Скопируйте значение:",
+      items: [
+        {
+          id: "email",
+          label: "Email",
+          value: "yerniyaz@nrty.dev",
+          href: "mailto:yerniyaz@nrty.dev",
+          actionText: "Написать",
+          copyValue: "yerniyaz@nrty.dev",
+        },
+        {
+          id: "telegram",
+          label: "Telegram",
+          value: "@yeeeerniyaz",
+          href: "https://t.me/yeeeerniyaz",
+          actionText: "Открыть чат",
+          copyValue: null,
+        },
+        {
+          id: "whatsapp",
+          label: "Телефон / WhatsApp",
+          value: "+7 (706) 606-63-23",
+          href: "https://wa.me/77066066323",
+          actionText: "Написать в WhatsApp",
+          copyValue: "+77066066323",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          value: "github.com/Yeeerniyaz",
+          href: "https://github.com/Yeeerniyaz",
+          actionText: "Профиль",
+          copyValue: null,
+        },
+      ],
+    },
+    footer: {
+      copy: "© 2026 Ернияз Талғатұлы · NRTY (Network & Remote Tech by Yerniyaz)",
+    },
   },
-  {
-    code: "02",
-    domainKey: "backend",
-    color: "#b45309",
-    group: "Backend & Bots",
-    items: ["Node.js", "Express", "Python", "PostgreSQL", "MongoDB", "Telegram API"],
-  },
-  {
-    code: "03",
-    domainKey: "devops",
-    color: "#1d4ed8",
-    group: "DevOps & Сети",
-    items: ["Ubuntu Linux", "Docker", "Nginx", "Cloudflare Tunnel", "Headscale / VPN", "TCP/IP"],
-  },
-  {
-    code: "04",
-    domainKey: "iot",
-    color: "#57534e",
-    group: "Инженерия & IoT",
-    items: ["Видеонаблюдение (CCTV)", "СКУД", "Электромонтаж", "Слаботочные сети", "Wiren Board"],
-  },
-];
 
-export const EXPERIENCE = [
-  {
-    period: "2026 — н.в.",
-    role: "NRTY & Частная инженерная практика",
-    location: "Алматы / Удалённо",
-    detail:
-      "Разработка и поддержка CastBox и веб-проектов на nrty.dev. Монтаж систем видеонаблюдения, электромонтаж, настройка локальных сетей и удалённого доступа в Алматы.",
+  kk: {
+    pageTitle: "Ернияз Талғатұлы — Fullstack, DevOps және жүйелік инженер | NRTY",
+    navAria: "Негізгі навигация",
+    langAria: "Тілді таңдау",
+    nav: {
+      projects: "Жобалар",
+      stack: "Стек",
+      experience: "Тәжірибе",
+      contacts: "Байланыс",
+    },
+    statusPill: "АЛМАТЫ · ЖОБАЛАРҒА АШЫҚ",
+    hero: {
+      aria: "Кіріспе ақпарат",
+      kicker: "ИНЖЕНЕРЛІК МОНОГРАФИЯ · FULLSTACK · LINUX / DEVOPS · CCTV / IOT",
+      title: "Ернияз Талғатұлы",
+      lead: "Алматыдағы Fullstack-әзірлеуші және жүйелік инженер. React пен Python-нан бастап Docker, Headscale және қауіпсіздік жүйелеріне дейін веб-қосымшалар, self-hosted инфрақұрылым және физикалық желілер жобалаймын.",
+      ctaTelegram: "Telegram-ға жазу →",
+      copiedEmail: "Көшірілді: yerniyaz@nrty.dev",
+      githubLabel: "GitHub ↗",
+      videoBadge: "NRTY · ӨНДІРІСТІК ИНФРАҚҰРЫЛЫМ",
+      videoPause: "Фонды тоқтату",
+      videoPlay: "Фонды қосу",
+    },
+    specRail: {
+      aria: "Маман төлқұжаты",
+      label: "МАМАН ПАСПОРТЫ",
+      items: [
+        { key: "Рөлі", value: "Fullstack · DevOps · Қауіпсіздік жүйелері" },
+        { key: "Экожүйе", value: "nrty.dev", href: "https://nrty.dev" },
+        { key: "Орналасуы", value: "Алматы, Қазақстан (UTC+5)" },
+        { key: "Формат", value: "Қашықтан / Алматы / Жобалар" },
+        { key: "GitHub", value: "github.com/Yeeerniyaz", href: "https://github.com/Yeeerniyaz" },
+      ],
+      note: "Барлық жобалар продакшнда жұмыс істейді немесе GitHub репозиторийінде ашық. Бағдарламалық әзірлеуді нақты инженерлік пайдаланумен ұштастырамын.",
+    },
+    projectsSection: {
+      kicker: "01 / ЖҮЙЕЛЕР ТІЗІЛІМІ",
+      title: "Іске қосылған жобалар",
+      filterAria: "Жобаларды бағыт бойынша сүзу",
+      showDetails: "Архитектура",
+      hideDetails: "Мәліметті жасыру",
+      domains: [
+        { id: "all", label: "Барлық жүйелер", color: "#161614" },
+        { id: "devops", label: "DevOps және Желілер", color: "#1d4ed8" },
+        { id: "frontend", label: "Web & Frontend", color: "#0f766e" },
+        { id: "backend", label: "Backend & Автоматтандыру", color: "#b45309" },
+        { id: "iot", label: "IoT & Инженерия", color: "#57534e" },
+      ],
+      items: [
+        {
+          id: "castbox",
+          index: "01",
+          title: "CastBox",
+          category: "Remote Access",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Windows, Linux және Android үшін меншікті қашықтан басқару сервисі. Ubuntu, Docker, Nginx, Headscale mesh-желісі және Cloudflare Tunnel негізіндегі self-hosted инфрақұрылым.",
+          architecture:
+            "Тәуелсіз relay және rendezvous сервері, Headscale негізіндегі жеке mesh-желі, PDF-нұсқаулықтарды автоматты генерациялау және корпоративтік SMTP арқылы жіберу.",
+          tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
+          href: "https://castbox.nrty.dev",
+          domain: "castbox.nrty.dev",
+        },
+        {
+          id: "nrty-portal",
+          index: "02",
+          title: "NRTY Portal",
+          category: "Infrastructure",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Корпоративтік поштасы, Cloudflare Zero Trust қорғауы және орталықтандырылған деплойы бар бірыңғай инженерлік портал мен домен инфрақұрылымы.",
+          architecture:
+            "Серверде порт ашпай-ақ Cloudflare Tunnel арқылы маршрутизациялау, @nrty.dev домендік поштасы және жобалардың бірыңғай каталогы.",
+          tags: ["HTML / CSS", "Nginx", "Cloudflare", "Docker"],
+          href: "https://nrty.dev",
+          domain: "nrty.dev",
+        },
+        {
+          id: "procam",
+          index: "03",
+          title: "ProCam / ProElectric",
+          category: "Web & Automation",
+          domainKey: "backend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Алматыда бейнебақылау, СКУД және электрмонтаж жұмыстарына өтінім қабылдауға арналған веб-платформа және автоматтандыру жүйесі.",
+          architecture:
+            "Типтік конфигурацияларды есептейтін фронтенд, өтінім қабылдайтын бэкенд және инженерлерге Telegram Bot API арқылы лезде хабарлама жіберу.",
+          tags: ["React", "Node.js", "Telegram API", "Docker"],
+          href: "https://procam.nrty.dev",
+          domain: "procam.nrty.dev",
+        },
+        {
+          id: "royal-banners",
+          index: "04",
+          title: "Royal Banners",
+          category: "Web & Catalog",
+          domainKey: "frontend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Сыртқы жарнама мен баннер өндірісіне арналған корпоративтік сайт және WhatsApp арқылы жылдам есептеу каталогы.",
+          architecture:
+            "Бэкенд серверсіз жұмыс істейтін жеңіл клиенттік SPA, басып шығару форматтарының түстік таңбалануы және тапсырыс параметрлерін WhatsApp-қа тікелей жіберу.",
+          tags: ["React", "Vite", "CSS", "WhatsApp API"],
+          href: "https://banners.nrty.dev",
+          domain: "banners.nrty.dev",
+        },
+        {
+          id: "dropit",
+          index: "05",
+          title: "DropIt Cloud",
+          category: "Web App",
+          domainKey: "backend",
+          year: "2024",
+          status: "GIT",
+          summary:
+            "Авторизациясы, қалта құрылымы және құжаттармен бөлісуге арналған ашық сілтемелері бар бұлттық файл қоймасы.",
+          architecture:
+            "JWT-авторизация, файлдарды жүктеу мен каталогтау, Redux күйін басқару және Express + MongoDB негізіндегі REST API.",
+          tags: ["MongoDB", "Express", "React", "Redux"],
+          href: "https://github.com/Yeeerniyaz/dropit",
+          domain: "github.com/Yeeerniyaz/dropit",
+        },
+        {
+          id: "smart-mirror",
+          index: "06",
+          title: "Smart Mirror & Wiren Board",
+          category: "IoT & Hardware",
+          domainKey: "iot",
+          year: "2024–2025",
+          status: "R&D",
+          summary:
+            "React/Electron негізіндегі ақылды айна интерфейсі және бұлтқа тәуелсіз локалды ақылды үй автоматикасы.",
+          architecture:
+            "Wiren Board өнеркәсіптік контроллеріндегі локалды MQTT-брокер арқылы телеметрия алмасу және релелерді басқару.",
+          tags: ["Linux", "Electron", "Wiren Board", "MQTT"],
+          href: null,
+          domain: "R&D · Local Hardware",
+        },
+      ],
+    },
+    infraSection: {
+      kicker: "02 / ПАЙДАЛАНУ ОРТАСЫ",
+      title: "Жабдық, желілер және продакшн-контур",
+      lead: "Жобалар макетпен немесе localhost-пен шектелмейді. Толық цикл контейнерлерді жинауды, порт ашпай туннельдеуді, жеке mesh-желілерді және нысандардағы физикалық монтажды қамтиды.",
+      imageAlt: "Патч-панелі және кабельдік жүйесі бар күңгірт серверлік тірек",
+      caption: "SELF-HOSTED LAB · UBUNTU / DOCKER / HEADSCALE / CLOUDFLARE ZERO TRUST",
+      specs: [
+        { code: "NET", label: "Cloudflare Zero Trust", detail: "Порт ашпай-ақ қорғалған туннель арқылы сервистерді жариялау" },
+        { code: "VPN", label: "Headscale / WireGuard", detail: "VPS, локалды сервер және клиенттер арасындағы жеке mesh-желі координаторы" },
+        { code: "OPS", label: "Docker & Nginx", detail: "Оқшауланған контейнерлер, қайталанатын жинақтар және бірыңғай reverse-proxy" },
+        { code: "HW", label: "CCTV, СКУД & Wiren Board", detail: "Физикалық монтаж, әлсіз ток желілері, локалды MQTT және нысан диагностикасы" },
+      ],
+    },
+    stackSection: {
+      kicker: "03 / ҚҰЗЫРЕТТЕР",
+      title: "Бағыттар бойынша техникалық стек",
+      skills: [
+        {
+          code: "01",
+          domainKey: "frontend",
+          color: "#0f766e",
+          group: "Frontend",
+          items: ["React", "TypeScript", "Vite", "HTML5 / CSS3", "Бейімделгіш беттеу"],
+        },
+        {
+          code: "02",
+          domainKey: "backend",
+          color: "#b45309",
+          group: "Backend & Bots",
+          items: ["Node.js", "Express", "Python", "PostgreSQL", "MongoDB", "Telegram API"],
+        },
+        {
+          code: "03",
+          domainKey: "devops",
+          color: "#1d4ed8",
+          group: "DevOps және Желілер",
+          items: ["Ubuntu Linux", "Docker", "Nginx", "Cloudflare Tunnel", "Headscale / VPN", "TCP/IP"],
+        },
+        {
+          code: "04",
+          domainKey: "iot",
+          color: "#57534e",
+          group: "Инженерия & IoT",
+          items: ["Бейнебақылау (CCTV)", "СКУД", "Электрмонтаж", "Әлсіз ток желілері", "Wiren Board"],
+        },
+      ],
+    },
+    experienceSection: {
+      kicker: "04 / ХРОНОЛОГИЯ",
+      title: "Жұмыс тәжірибесі",
+      items: [
+        {
+          period: "2026 — қазіргі уақыт",
+          role: "NRTY & Жеке инженерлік тәжірибе",
+          location: "Алматы / Қашықтан",
+          detail:
+            "nrty.dev экожүйесіндегі CastBox және веб-жобаларды әзірлеу және қолдау. Алматыда бейнебақылау жүйелерін орнату, электрмонтаж, жергілікті желілер мен қашықтан қолжетімділікті баптау.",
+        },
+        {
+          period: "2024 — 2026",
+          role: "«ВУШ КЗ» ЖШС (Whoosh) & коммерциялық әзірлеу",
+          location: "Алматы",
+          detail:
+            "Электркөліктерге техникалық қызмет көрсету және диагностика. Сонымен қатар шағын бизнеске арналған веб-қосымшалар, CRM-панельдер және Telegram-боттар әзірлеу.",
+        },
+        {
+          period: "2022 — 2024",
+          role: "Веб-әзірлеу мен IoT бағытындағы бастама",
+          location: "Алматы",
+          detail:
+            "Веб-әзірлеу курстары, JavaScript/React/Node.js меңгеру, Linux серверлерін әкімшілендіру және локалды ақылды үй жобалары.",
+        },
+      ],
+    },
+    contactsSection: {
+      kicker: "05 / ТІКЕЛЕЙ БАЙЛАНЫС",
+      title: "Жобалар мен жұмысқа арналған байланыстар",
+      copy: "Көшіру",
+      copied: "Көшірілді",
+      copyPrompt: "Мәнді көшіріңіз:",
+      items: [
+        {
+          id: "email",
+          label: "Email",
+          value: "yerniyaz@nrty.dev",
+          href: "mailto:yerniyaz@nrty.dev",
+          actionText: "Хат жазу",
+          copyValue: "yerniyaz@nrty.dev",
+        },
+        {
+          id: "telegram",
+          label: "Telegram",
+          value: "@yeeeerniyaz",
+          href: "https://t.me/yeeeerniyaz",
+          actionText: "Чатты ашу",
+          copyValue: null,
+        },
+        {
+          id: "whatsapp",
+          label: "Телефон / WhatsApp",
+          value: "+7 (706) 606-63-23",
+          href: "https://wa.me/77066066323",
+          actionText: "WhatsApp-қа жазу",
+          copyValue: "+77066066323",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          value: "github.com/Yeeerniyaz",
+          href: "https://github.com/Yeeerniyaz",
+          actionText: "Профиль",
+          copyValue: null,
+        },
+      ],
+    },
+    footer: {
+      copy: "© 2026 Ернияз Талғатұлы · NRTY (Network & Remote Tech by Yerniyaz)",
+    },
   },
-  {
-    period: "2024 — 2026",
-    role: "ТОО «ВУШ КЗ» (Whoosh) & коммерческая разработка",
-    location: "Алматы",
-    detail:
-      "Техническое обслуживание и диагностика электротранспорта. Параллельная разработка веб-приложений, CRM-панелей и Telegram-ботов под задачи малого бизнеса.",
-  },
-  {
-    period: "2022 — 2024",
-    role: "Старт в веб-разработке и IoT",
-    location: "Алматы",
-    detail:
-      "Профильные курсы веб-разработки, изучение JavaScript/React/Node.js, администрирование Linux-серверов и проекты на базе локального умного дома.",
-  },
-];
 
-export const CONTACTS = [
-  {
-    id: "email",
-    label: "Email",
-    value: "yerniyaz@nrty.dev",
-    href: "mailto:yerniyaz@nrty.dev",
-    actionText: "Написать",
-    copyValue: "yerniyaz@nrty.dev",
+  en: {
+    pageTitle: "Yerniyaz Talgatuly — Fullstack, DevOps & Systems Engineer | NRTY",
+    navAria: "Primary navigation",
+    langAria: "Language switcher",
+    nav: {
+      projects: "Projects",
+      stack: "Stack",
+      experience: "Experience",
+      contacts: "Contacts",
+    },
+    statusPill: "ALMATY · OPEN TO PROJECTS",
+    hero: {
+      aria: "Introduction",
+      kicker: "ENGINEERING MONOGRAPH · FULLSTACK · LINUX / DEVOPS · CCTV / IOT",
+      title: "Yerniyaz Talgatuly",
+      lead: "Fullstack developer and systems engineer based in Almaty. I design web applications, self-hosted infrastructure, and physical networks — from React and Python to Docker, Headscale, and security systems.",
+      ctaTelegram: "Message on Telegram →",
+      copiedEmail: "Copied: yerniyaz@nrty.dev",
+      githubLabel: "GitHub ↗",
+      videoBadge: "NRTY · LIVE INFRASTRUCTURE",
+      videoPause: "Pause motion",
+      videoPlay: "Play motion",
+    },
+    specRail: {
+      aria: "Profile specification",
+      label: "ENGINEER SPEC SHEET",
+      items: [
+        { key: "Role", value: "Fullstack · DevOps · Security Systems" },
+        { key: "Ecosystem", value: "nrty.dev", href: "https://nrty.dev" },
+        { key: "Location", value: "Almaty, Kazakhstan (UTC+5)" },
+        { key: "Engagement", value: "Remote / Almaty / Contract" },
+        { key: "GitHub", value: "github.com/Yeeerniyaz", href: "https://github.com/Yeeerniyaz" },
+      ],
+      note: "Every listed system is live in production or open on GitHub. Bridging fullstack software engineering with hands-on infrastructure operations.",
+    },
+    projectsSection: {
+      kicker: "01 / SYSTEM LEDGER",
+      title: "Shipped Projects",
+      filterAria: "Filter projects by domain",
+      showDetails: "Architecture",
+      hideDetails: "Hide details",
+      domains: [
+        { id: "all", label: "All Systems", color: "#161614" },
+        { id: "devops", label: "DevOps & Networks", color: "#1d4ed8" },
+        { id: "frontend", label: "Web & Frontend", color: "#0f766e" },
+        { id: "backend", label: "Backend & Automation", color: "#b45309" },
+        { id: "iot", label: "IoT & Hardware", color: "#57534e" },
+      ],
+      items: [
+        {
+          id: "castbox",
+          index: "01",
+          title: "CastBox",
+          category: "Remote Access",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Self-hosted remote desktop platform for Windows, Linux, and Android. Built on Ubuntu, Docker, Nginx, Headscale mesh networking, and Cloudflare Tunnel.",
+          architecture:
+            "Independent relay and rendezvous servers, private Headscale mesh network, automated PDF onboarding guides, and corporate SMTP delivery.",
+          tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
+          href: "https://castbox.nrty.dev",
+          domain: "castbox.nrty.dev",
+        },
+        {
+          id: "nrty-portal",
+          index: "02",
+          title: "NRTY Portal",
+          category: "Infrastructure",
+          domainKey: "devops",
+          year: "2026",
+          status: "LIVE",
+          summary:
+            "Unified engineering portal and domain infrastructure with corporate email routing, Cloudflare Zero Trust, and centralized service deployment.",
+          architecture:
+            "Zero-exposed-port service routing via Cloudflare Tunnel, @nrty.dev domain mail routing, and a unified project directory.",
+          tags: ["HTML / CSS", "Nginx", "Cloudflare", "Docker"],
+          href: "https://nrty.dev",
+          domain: "nrty.dev",
+        },
+        {
+          id: "procam",
+          index: "03",
+          title: "ProCam / ProElectric",
+          category: "Web & Automation",
+          domainKey: "backend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Web platform and lead automation for CCTV surveillance, access control, and electrical installation services in Almaty.",
+          architecture:
+            "Interactive frontend for standard system configurations, backend intake, and instant field engineer notifications via Telegram Bot API.",
+          tags: ["React", "Node.js", "Telegram API", "Docker"],
+          href: "https://procam.nrty.dev",
+          domain: "procam.nrty.dev",
+        },
+        {
+          id: "royal-banners",
+          index: "04",
+          title: "Royal Banners",
+          category: "Web & Catalog",
+          domainKey: "frontend",
+          year: "2025–2026",
+          status: "LIVE",
+          summary:
+            "Corporate website and outdoor advertising catalog for large-format banner production with instant WhatsApp quoting.",
+          architecture:
+            "Zero-backend React SPA, color-coded print format specifications, and direct pre-filled WhatsApp order handoff.",
+          tags: ["React", "Vite", "CSS", "WhatsApp API"],
+          href: "https://banners.nrty.dev",
+          domain: "banners.nrty.dev",
+        },
+        {
+          id: "dropit",
+          index: "05",
+          title: "DropIt Cloud",
+          category: "Web App",
+          domainKey: "backend",
+          year: "2024",
+          status: "GIT",
+          summary:
+            "Cloud file storage with authentication, nested directory management, and public links for document sharing.",
+          architecture:
+            "JWT authentication, file upload and indexing, Redux state management, and an Express + MongoDB REST API.",
+          tags: ["MongoDB", "Express", "React", "Redux"],
+          href: "https://github.com/Yeeerniyaz/dropit",
+          domain: "github.com/Yeeerniyaz/dropit",
+        },
+        {
+          id: "smart-mirror",
+          index: "06",
+          title: "Smart Mirror & Wiren Board",
+          category: "IoT & Hardware",
+          domainKey: "iot",
+          year: "2024–2025",
+          status: "R&D",
+          summary:
+            "Custom React/Electron smart mirror interface paired with local smart-home automation without cloud lock-in.",
+          architecture:
+            "Telemetry exchange and relay control over a local MQTT broker running on an industrial Wiren Board controller.",
+          tags: ["Linux", "Electron", "Wiren Board", "MQTT"],
+          href: null,
+          domain: "R&D · Local Hardware",
+        },
+      ],
+    },
+    infraSection: {
+      kicker: "02 / OPERATING ENVIRONMENT",
+      title: "Hardware, Networks & Production Perimeter",
+      lead: "Systems do not stop at a mockup or localhost. Full-cycle delivery spans containerized deployments, zero-port-forwarding tunnels, private mesh networks, and on-site hardware commissioning.",
+      imageAlt: "Matte black server rack with patch panel and braided network cables",
+      caption: "SELF-HOSTED LAB · UBUNTU / DOCKER / HEADSCALE / CLOUDFLARE ZERO TRUST",
+      specs: [
+        { code: "NET", label: "Cloudflare Zero Trust", detail: "Public ingress over encrypted tunnels with zero open host firewall ports" },
+        { code: "VPN", label: "Headscale / WireGuard", detail: "Self-hosted mesh coordinator linking cloud VPS, home lab, and endpoints" },
+        { code: "OPS", label: "Docker & Nginx", detail: "Isolated service containers, reproducible builds, and unified reverse proxy" },
+        { code: "HW", label: "CCTV, Access & Wiren Board", detail: "On-site installation, structured low-voltage cabling, local MQTT, and diagnostics" },
+      ],
+    },
+    stackSection: {
+      kicker: "03 / CAPABILITIES",
+      title: "Technical Stack by Domain",
+      skills: [
+        {
+          code: "01",
+          domainKey: "frontend",
+          color: "#0f766e",
+          group: "Frontend",
+          items: ["React", "TypeScript", "Vite", "HTML5 / CSS3", "Responsive UI"],
+        },
+        {
+          code: "02",
+          domainKey: "backend",
+          color: "#b45309",
+          group: "Backend & Bots",
+          items: ["Node.js", "Express", "Python", "PostgreSQL", "MongoDB", "Telegram API"],
+        },
+        {
+          code: "03",
+          domainKey: "devops",
+          color: "#1d4ed8",
+          group: "DevOps & Networks",
+          items: ["Ubuntu Linux", "Docker", "Nginx", "Cloudflare Tunnel", "Headscale / VPN", "TCP/IP"],
+        },
+        {
+          code: "04",
+          domainKey: "iot",
+          color: "#57534e",
+          group: "Engineering & IoT",
+          items: ["CCTV Surveillance", "Access Control", "Electrical Systems", "Low-Voltage Networks", "Wiren Board"],
+        },
+      ],
+    },
+    experienceSection: {
+      kicker: "04 / CHRONOLOGY",
+      title: "Work Experience",
+      items: [
+        {
+          period: "2026 — Present",
+          role: "NRTY & Independent Engineering Practice",
+          location: "Almaty / Remote",
+          detail:
+            "Building and operating CastBox and web platforms under nrty.dev. Delivering CCTV installations, electrical engineering, LAN setup, and remote access solutions in Almaty.",
+        },
+        {
+          period: "2024 — 2026",
+          role: "Whoosh KZ LLP & Commercial Development",
+          location: "Almaty",
+          detail:
+            "Technical maintenance and diagnostics for electric mobility fleets alongside commercial web applications, CRM dashboards, and Telegram bots for small businesses.",
+        },
+        {
+          period: "2022 — 2024",
+          role: "Foundation in Web Development & IoT",
+          location: "Almaty",
+          detail:
+            "Specialized web development training, JavaScript/React/Node.js engineering, Linux server administration, and local smart-home automation projects.",
+        },
+      ],
+    },
+    contactsSection: {
+      kicker: "05 / DIRECT CHANNELS",
+      title: "Contacts for Projects & Hiring",
+      copy: "Copy",
+      copied: "Copied",
+      copyPrompt: "Copy value:",
+      items: [
+        {
+          id: "email",
+          label: "Email",
+          value: "yerniyaz@nrty.dev",
+          href: "mailto:yerniyaz@nrty.dev",
+          actionText: "Send email",
+          copyValue: "yerniyaz@nrty.dev",
+        },
+        {
+          id: "telegram",
+          label: "Telegram",
+          value: "@yeeeerniyaz",
+          href: "https://t.me/yeeeerniyaz",
+          actionText: "Open chat",
+          copyValue: null,
+        },
+        {
+          id: "whatsapp",
+          label: "Phone / WhatsApp",
+          value: "+7 (706) 606-63-23",
+          href: "https://wa.me/77066066323",
+          actionText: "Chat on WhatsApp",
+          copyValue: "+77066066323",
+        },
+        {
+          id: "github",
+          label: "GitHub",
+          value: "github.com/Yeeerniyaz",
+          href: "https://github.com/Yeeerniyaz",
+          actionText: "View profile",
+          copyValue: null,
+        },
+      ],
+    },
+    footer: {
+      copy: "© 2026 Yerniyaz Talgatuly · NRTY (Network & Remote Tech by Yerniyaz)",
+    },
   },
-  {
-    id: "telegram",
-    label: "Telegram",
-    value: "@yeeeerniyaz",
-    href: "https://t.me/yeeeerniyaz",
-    actionText: "Открыть чат",
-    copyValue: null,
-  },
-  {
-    id: "whatsapp",
-    label: "Телефон / WhatsApp",
-    value: "+7 (706) 606-63-23",
-    href: "https://wa.me/77066066323",
-    actionText: "Написать в WhatsApp",
-    copyValue: "+77066066323",
-  },
-  {
-    id: "github",
-    label: "GitHub",
-    value: "github.com/Yeeerniyaz",
-    href: "https://github.com/Yeeerniyaz",
-    actionText: "Профиль",
-    copyValue: null,
-  },
-];
+};

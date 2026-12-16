@@ -1,29 +1,62 @@
-import React, { useState } from "react";
-import {
-  CONTACTS,
-  DOMAINS,
-  EXPERIENCE,
-  PROJECTS,
-  SKILLS,
-  SPEC_RAIL,
-} from "./data/portfolio";
+import React, { useEffect, useRef, useState } from "react";
+import { CONTENT, DOMAIN_COLORS, LANGS, LANG_LABELS } from "./data/portfolio";
 
-const DOMAIN_COLORS = {
-  devops: "#1d4ed8",
-  frontend: "#0f766e",
-  backend: "#b45309",
-  iot: "#57534e",
-};
+function getInitialLang() {
+  if (typeof window === "undefined") return "ru";
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  if (urlLang && LANGS.includes(urlLang)) return urlLang;
+  try {
+    const saved = window.localStorage.getItem("pf_lang");
+    if (saved && LANGS.includes(saved)) return saved;
+  } catch {
+    // ignore storage restrictions
+  }
+  return "ru";
+}
 
 export default function App() {
+  const [lang, setLang] = useState(getInitialLang);
   const [activeDomain, setActiveDomain] = useState("all");
   const [expandedId, setExpandedId] = useState("castbox");
   const [copiedKey, setCopiedKey] = useState(null);
+  const [videoPaused, setVideoPaused] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return false;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+
+  const videoRef = useRef(null);
+  const t = CONTENT[lang] || CONTENT.ru;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    try {
+      window.localStorage.setItem("pf_lang", lang);
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [lang, t.pageTitle]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (videoPaused) {
+      video.pause();
+    } else {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+  }, [videoPaused]);
 
   const visibleProjects =
     activeDomain === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.domainKey === activeDomain);
+      ? t.projectsSection.items
+      : t.projectsSection.items.filter(
+          (project) => project.domainKey === activeDomain
+        );
 
   const handleCopy = async (key, text) => {
     try {
@@ -33,7 +66,7 @@ export default function App() {
         setCopiedKey((current) => (current === key ? null : current));
       }, 2200);
     } catch {
-      window.prompt("Скопируйте значение:", text);
+      window.prompt(t.contactsSection.copyPrompt, text);
     }
   };
 
@@ -46,63 +79,105 @@ export default function App() {
           <span>PORTFOLIO</span>
         </a>
 
-        <nav className="topnav" aria-label="Основная навигация">
-          <a href="#projects">Проекты</a>
-          <a href="#stack">Стек</a>
-          <a href="#experience">Опыт</a>
-          <a href="#contacts">Контакты</a>
+        <nav className="topnav" aria-label={t.navAria}>
+          <a href="#projects">{t.nav.projects}</a>
+          <a href="#stack">{t.nav.stack}</a>
+          <a href="#experience">{t.nav.experience}</a>
+          <a href="#contacts">{t.nav.contacts}</a>
         </nav>
 
-        <div className="status-pill mono">
-          <span className="status-dot" aria-hidden="true" />
-          <span>АЛМАТЫ · ОТКРЫТ К ПРОЕКТАМ</span>
+        <div className="topbar-right">
+          <div className="lang-switch mono" role="group" aria-label={t.langAria}>
+            {LANGS.map((code) => (
+              <button
+                key={code}
+                type="button"
+                className={`lang-btn${lang === code ? " active" : ""}`}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+              >
+                {LANG_LABELS[code]}
+              </button>
+            ))}
+          </div>
+
+          <div className="status-pill mono">
+            <span className="status-dot" aria-hidden="true" />
+            <span>{t.statusPill}</span>
+          </div>
         </div>
       </header>
 
       <main id="top">
-        <section className="hero-spread" aria-label="Вводная информация">
+        <section className="hero-spread" aria-label={t.hero.aria}>
           <div className="hero-main">
-            <p className="hero-kicker mono">
-              ИНЖЕНЕРНАЯ МОНОГРАФИЯ · FULLSTACK · LINUX / DEVOPS · CCTV / IOT
-            </p>
-            <h1 className="hero-title">Ернияз Талғатұлы</h1>
-            <p className="hero-lead">
-              Fullstack-разработчик и системный инженер в Алматы. Проектирую
-              веб-приложения, self-hosted инфраструктуру и физические сети — от
-              React и Python до Docker, Headscale и систем безопасности.
-            </p>
-            <div className="hero-actions">
-              <a
-                href="https://t.me/yeeeerniyaz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
+            <div className="hero-video-layer" aria-hidden="true">
+              <video
+                ref={videoRef}
+                className="hero-video"
+                autoPlay={!videoPaused}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/assets/hero-poster.jpg"
               >
-                Написать в Telegram →
-              </a>
-              <button
-                type="button"
-                className="btn btn-secondary mono"
-                onClick={() => handleCopy("hero-email", "yerniyaz@nrty.dev")}
-              >
-                {copiedKey === "hero-email" ? "Скопировано: yerniyaz@nrty.dev" : "yerniyaz@nrty.dev"}
-              </button>
-              <a
-                href="https://github.com/Yeeerniyaz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-subtle mono"
-              >
-                GitHub ↗
-              </a>
+                <source src="/assets/hero-bg.mp4" type="video/mp4" />
+              </video>
+              <div className="hero-scrim" />
+            </div>
+
+            <div className="hero-content">
+              <div className="hero-top-meta">
+                <p className="hero-kicker mono">{t.hero.kicker}</p>
+                <button
+                  type="button"
+                  className="hero-media-toggle mono"
+                  onClick={() => setVideoPaused((prev) => !prev)}
+                  aria-pressed={videoPaused}
+                >
+                  {videoPaused ? t.hero.videoPlay : t.hero.videoPause}
+                </button>
+              </div>
+
+              <h1 className="hero-title">{t.hero.title}</h1>
+              <p className="hero-lead">{t.hero.lead}</p>
+
+              <div className="hero-actions">
+                <a
+                  href="https://t.me/yeeeerniyaz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  {t.hero.ctaTelegram}
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-hero-ghost mono"
+                  onClick={() => handleCopy("hero-email", "yerniyaz@nrty.dev")}
+                >
+                  {copiedKey === "hero-email"
+                    ? t.hero.copiedEmail
+                    : "yerniyaz@nrty.dev"}
+                </button>
+                <a
+                  href="https://github.com/Yeeerniyaz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-hero-subtle mono"
+                >
+                  {t.hero.githubLabel}
+                </a>
+              </div>
             </div>
           </div>
 
-          <aside className="spec-rail" aria-label="Спецификация профиля">
+          <aside className="spec-rail" aria-label={t.specRail.aria}>
             <div>
-              <p className="spec-rail-label mono">ПАСПОРТ СПЕЦИАЛИСТА</p>
+              <p className="spec-rail-label mono">{t.specRail.label}</p>
               <dl className="spec-list">
-                {SPEC_RAIL.map((item) => (
+                {t.specRail.items.map((item) => (
                   <div className="spec-row" key={item.key}>
                     <dt className="spec-key mono">{item.key}</dt>
                     <dd className="spec-val">
@@ -123,27 +198,29 @@ export default function App() {
                 ))}
               </dl>
             </div>
-            <p className="spec-note">
-              Все перечисленные проекты работают в продакшене или открыты в
-              репозитории GitHub. Объединяю разработку софта и реальную
-              инженерную эксплуатацию.
-            </p>
+            <p className="spec-note">{t.specRail.note}</p>
           </aside>
         </section>
 
         <section id="projects" className="section">
           <div className="section-header">
             <div>
-              <p className="section-kicker mono">01 / РЕЕСТР СИСТЕМ</p>
-              <h2 className="section-title">Введённые проекты</h2>
+              <p className="section-kicker mono">{t.projectsSection.kicker}</p>
+              <h2 className="section-title">{t.projectsSection.title}</h2>
             </div>
 
-            <div className="filter-bar" role="tablist" aria-label="Фильтр проектов по домену">
-              {DOMAINS.map((domain) => {
+            <div
+              className="filter-bar"
+              role="tablist"
+              aria-label={t.projectsSection.filterAria}
+            >
+              {t.projectsSection.domains.map((domain) => {
                 const count =
                   domain.id === "all"
-                    ? PROJECTS.length
-                    : PROJECTS.filter((p) => p.domainKey === domain.id).length;
+                    ? t.projectsSection.items.length
+                    : t.projectsSection.items.filter(
+                        (p) => p.domainKey === domain.id
+                      ).length;
                 const isActive = activeDomain === domain.id;
                 return (
                   <button
@@ -156,7 +233,9 @@ export default function App() {
                   >
                     <span
                       className="swatch"
-                      style={{ background: isActive ? "#ffffff" : domain.color }}
+                      style={{
+                        background: isActive ? "#ffffff" : domain.color,
+                      }}
                       aria-hidden="true"
                     />
                     <span>
@@ -225,7 +304,9 @@ export default function App() {
                           {project.domain} ↗
                         </a>
                       ) : (
-                        <span className="domain-muted mono">{project.domain}</span>
+                        <span className="domain-muted mono">
+                          {project.domain}
+                        </span>
                       )}
 
                       <button
@@ -236,7 +317,9 @@ export default function App() {
                           setExpandedId(isExpanded ? null : project.id)
                         }
                       >
-                        {isExpanded ? "Скрыть детали" : "Архитектура"}
+                        {isExpanded
+                          ? t.projectsSection.hideDetails
+                          : t.projectsSection.showDetails}
                       </button>
                     </div>
                   </div>
@@ -246,17 +329,53 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section infra-section" aria-label={t.infraSection.title}>
+          <div className="infra-band">
+            <div className="infra-visual">
+              <picture>
+                <source srcSet="/assets/systems.webp" type="image/webp" />
+                <img
+                  src="/assets/systems.jpg"
+                  alt={t.infraSection.imageAlt}
+                  className="infra-image"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <div className="infra-caption mono">{t.infraSection.caption}</div>
+            </div>
+
+            <div className="infra-copy">
+              <p className="section-kicker mono">{t.infraSection.kicker}</p>
+              <h2 className="section-title">{t.infraSection.title}</h2>
+              <p className="infra-lead">{t.infraSection.lead}</p>
+
+              <div className="infra-specs">
+                {t.infraSection.specs.map((spec) => (
+                  <div className="infra-spec-item" key={spec.code}>
+                    <span className="infra-spec-code mono">{spec.code}</span>
+                    <div>
+                      <div className="infra-spec-label">{spec.label}</div>
+                      <div className="infra-spec-detail">{spec.detail}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="stack" className="section">
           <div className="section-header">
             <div>
-              <p className="section-kicker mono">02 / КОМПЕТЕНЦИИ</p>
-              <h2 className="section-title">Технический стек по доменам</h2>
+              <p className="section-kicker mono">{t.stackSection.kicker}</p>
+              <h2 className="section-title">{t.stackSection.title}</h2>
             </div>
           </div>
 
           <div className="skills-grid">
-            {SKILLS.map((skill) => (
-              <div className="skill-col" key={skill.group}>
+            {t.stackSection.skills.map((skill) => (
+              <div className="skill-col" key={skill.code}>
                 <div className="skill-head">
                   <h3 className="skill-title">{skill.group}</h3>
                   <span className="skill-code mono">{skill.code}</span>
@@ -279,13 +398,13 @@ export default function App() {
         <section id="experience" className="section">
           <div className="section-header">
             <div>
-              <p className="section-kicker mono">03 / ХРОНОЛОГИЯ</p>
-              <h2 className="section-title">Опыт работы</h2>
+              <p className="section-kicker mono">{t.experienceSection.kicker}</p>
+              <h2 className="section-title">{t.experienceSection.title}</h2>
             </div>
           </div>
 
           <div className="exp-list">
-            {EXPERIENCE.map((item) => (
+            {t.experienceSection.items.map((item) => (
               <div className="exp-row" key={item.period}>
                 <div>
                   <div className="exp-period mono">{item.period}</div>
@@ -303,13 +422,13 @@ export default function App() {
         <section id="contacts" className="section">
           <div className="section-header">
             <div>
-              <p className="section-kicker mono">04 / ПРЯМАЯ СВЯЗЬ</p>
-              <h2 className="section-title">Контакты для проектов и найма</h2>
+              <p className="section-kicker mono">{t.contactsSection.kicker}</p>
+              <h2 className="section-title">{t.contactsSection.title}</h2>
             </div>
           </div>
 
           <div className="contact-grid">
-            {CONTACTS.map((contact) => (
+            {t.contactsSection.items.map((contact) => (
               <div className="contact-cell" key={contact.id}>
                 <div>
                   <div className="contact-label mono">{contact.label}</div>
@@ -323,13 +442,19 @@ export default function App() {
                       className="contact-btn mono"
                       onClick={() => handleCopy(contact.id, contact.copyValue)}
                     >
-                      {copiedKey === contact.id ? "Скопировано" : "Копировать"}
+                      {copiedKey === contact.id
+                        ? t.contactsSection.copied
+                        : t.contactsSection.copy}
                     </button>
                   )}
                   <a
                     href={contact.href}
                     target={contact.id === "email" ? undefined : "_blank"}
-                    rel={contact.id === "email" ? undefined : "noopener noreferrer"}
+                    rel={
+                      contact.id === "email"
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
                     className="contact-btn primary mono"
                   >
                     {contact.actionText} ↗
@@ -342,18 +467,30 @@ export default function App() {
       </main>
 
       <footer className="footer mono">
-        <div>© 2026 Ернияз Талғатұлы · NRTY (Network &amp; Remote Tech by Yerniyaz)</div>
+        <div>{t.footer.copy}</div>
         <div className="footer-links">
           <a href="https://nrty.dev" target="_blank" rel="noopener noreferrer">
             nrty.dev
           </a>
-          <a href="https://castbox.nrty.dev" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://castbox.nrty.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             castbox.nrty.dev
           </a>
-          <a href="https://procam.nrty.dev" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://procam.nrty.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             procam.nrty.dev
           </a>
-          <a href="https://banners.nrty.dev" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://banners.nrty.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             banners.nrty.dev
           </a>
         </div>
