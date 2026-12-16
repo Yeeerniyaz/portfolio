@@ -1,492 +1,363 @@
-import React from "react";
+import React, { useState } from "react";
 import {
-  AppShell,
-  Container,
-  Group,
-  Title,
-  Text,
-  Button,
-  SimpleGrid,
-  Card,
-  Badge,
-  ThemeIcon,
-  Stack,
-  rem,
-  ActionIcon,
-  Timeline,
-  Paper,
-  Box,
-  Grid,
-  Blockquote,
-} from "@mantine/core";
-import {
-  IconBrandReact,
-  IconBrandPython,
-  IconCpu,
-  IconBrandTelegram,
-  IconBrandGithub,
-  IconDeviceMobile,
-  IconGitBranch,
-  IconBolt,
-  IconQuote,
-  IconMapPin,
-  IconUserCheck,
-  IconBriefcase,
-  IconWorld,
-  IconCloud,
-  IconDeviceDesktop,
-  IconHome,
-} from "@tabler/icons-react";
+  CONTACTS,
+  DOMAINS,
+  EXPERIENCE,
+  PROJECTS,
+  SKILLS,
+  SPEC_RAIL,
+} from "./data/portfolio";
 
-const projectsData = [
-  {
-    id: 1,
-    title: "Justice Company",
-    description:
-      "Минималистичный лендинг для юристов с интегрированной CMS. Управление контентом и ценами через Telegram-бота.",
-    tags: ["Node.js", "Express", "Docker", "Telegram API"],
-    color: "yellow",
-    link: "https://justicecompany.yeee.kz/",
-    isNew: true,
-    inDevelopment: false,
-    icon: IconBriefcase,
-  },
-  {
-    id: 2,
-    title: "Royal Banners",
-    description:
-      "Корпоративный портал с эталонным UI/UX. Строгий дизайн, эффект матового стекла и плавная адаптивность.",
-    tags: ["React", "Mantine UI", "Vite"],
-    color: "violet",
-    link: "https://ukb.yeee.kz/",
-    inDevelopment: false,
-    icon: IconWorld,
-  },
-  {
-    id: 3,
-    title: "ProElectro KZ",
-    description:
-      "CRM-система для электромонтажного бизнеса. Telegram-бот принимает заявки и автоматизирует работу бригад.",
-    tags: ["Node.js", "React Native", "PostgreSQL"],
-    color: "blue",
-    link: "https://t.me/proelectric3_bot",
-    inDevelopment: false,
-    icon: IconBolt,
-  },
-  {
-    id: 4,
-    title: "DropIt Cloud",
-    description:
-      "Аналог Google Drive. Безопасная авторизация, загрузка файлов и возможность делиться ими по ссылке.",
-    tags: ["MongoDB", "Express", "React", "Redux"],
-    color: "cyan",
-    link: "https://github.com/Yeeerniyaz/dropit",
-    inDevelopment: false,
-    icon: IconCloud,
-  },
-  {
-    id: 5,
-    title: "Smart Mirror VECTOR",
-    description:
-      "Умное зеркало. Кастомный интерфейс на React, глубоко настроенный Linux и обновления системы по воздуху.",
-    tags: ["React", "Electron", "Linux", "Bash"],
-    color: "teal",
-    link: "#",
-    inDevelopment: true,
-    icon: IconDeviceDesktop,
-  },
-  {
-    id: 6,
-    title: "Smart Home (Wiren Board)",
-    description:
-      "Локальное управление умным домом на базе промышленного ПЛК без зависимости от сторонних серверов.",
-    tags: ["Wiren Board", "Linux", "MQTT", "Modbus"],
-    color: "orange",
-    link: "#",
-    inDevelopment: true,
-    icon: IconHome,
-  },
-];
+const DOMAIN_COLORS = {
+  devops: "#1d4ed8",
+  frontend: "#0f766e",
+  backend: "#b45309",
+  iot: "#57534e",
+};
 
-const skills = [
-  {
-    icon: IconBrandReact,
-    label: "Frontend",
-    desc: "React.js, Redux, Mantine UI",
-    color: "blue",
-  },
-  {
-    icon: IconDeviceMobile,
-    label: "Mobile",
-    desc: "React Native, Expo (iOS & Android)",
-    color: "teal",
-  },
-  {
-    icon: IconBrandPython,
-    label: "Backend",
-    desc: "Node.js, Express, PostgreSQL, MongoDB",
-    color: "yellow",
-  },
-  {
-    icon: IconCpu,
-    label: "IoT & DevOps",
-    desc: "Linux, Docker, Wiren Board, ESP32",
-    color: "orange",
-  },
-];
+export default function App() {
+  const [activeDomain, setActiveDomain] = useState("all");
+  const [expandedId, setExpandedId] = useState("castbox");
+  const [copiedKey, setCopiedKey] = useState(null);
 
-function App() {
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const visibleProjects =
+    activeDomain === "all"
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.domainKey === activeDomain);
+
+  const handleCopy = async (key, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      window.setTimeout(() => {
+        setCopiedKey((current) => (current === key ? null : current));
+      }, 2200);
+    } catch {
+      window.prompt("Скопируйте значение:", text);
     }
   };
 
   return (
-    <AppShell header={{ height: 70 }} padding="md">
-      <AppShell.Header>
-        <Container size="lg" h="100%">
-          <Group h="100%" justify="space-between">
-            <Title order={3} fw={900} style={{ letterSpacing: 1 }}>
-              <Text span c="#d9480f" inherit>
-                YERNIYAZ
-              </Text>
-              .DEV
-            </Title>
+    <div className="page-shell">
+      <header className="topbar">
+        <a href="#top" className="brand mono">
+          <span>NRTY</span>
+          <span className="brand-sep">/</span>
+          <span>PORTFOLIO</span>
+        </a>
 
-            <Group gap="sm" visibleFrom="xs">
-              <Button
-                variant="subtle"
-                color="gray"
-                onClick={() => scrollToSection("about")}
-              >
-                Обо мне
-              </Button>
-              <Button
-                variant="subtle"
-                color="gray"
-                onClick={() => scrollToSection("projects")}
-              >
-                Проекты
-              </Button>
-              <ActionIcon
-                component="a"
-                href="https://github.com/Yeeerniyaz"
-                target="_blank"
-                size="lg"
-                variant="default"
-                radius="xl"
-              >
-                <IconBrandGithub size={20} />
-              </ActionIcon>
-            </Group>
-          </Group>
-        </Container>
-      </AppShell.Header>
+        <nav className="topnav" aria-label="Основная навигация">
+          <a href="#projects">Проекты</a>
+          <a href="#stack">Стек</a>
+          <a href="#experience">Опыт</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
 
-      <AppShell.Main>
-        <Container size="lg" py="xl">
-          <Stack align="flex-start" gap="lg" py={80} pos="relative">
-            <Box
-              style={{
-                position: "absolute",
-                top: -50,
-                right: 0,
-                width: 300,
-                height: 300,
-                background:
-                  "radial-gradient(circle, rgba(217,72,15,0.15) 0%, rgba(0,0,0,0) 70%)",
-                zIndex: -1,
-                borderRadius: "50%",
-              }}
-              visibleFrom="sm"
-            />
+        <div className="status-pill mono">
+          <span className="status-dot" aria-hidden="true" />
+          <span>АЛМАТЫ · ОТКРЫТ К ПРОЕКТАМ</span>
+        </div>
+      </header>
 
-            <Badge
-              size="lg"
-              variant="gradient"
-              gradient={{ from: "orange", to: "red" }}
-            >
-              Open to work
-            </Badge>
-
-            <Title order={1} size={rem(54)} fw={900} lh={1.1}>
-              Web & Mobile <br />
-              <Text span c="#d9480f" inherit>
-                Developer
-              </Text>
-            </Title>
-
-            <Text size="xl" c="dimmed" maw={600}>
-              Привет! Я создаю быстрые сайты, мобильные приложения и интегрирую софт с умной электроникой. Помогаю превращать идеи в рабочий код.
-            </Text>
-
-            <Group mt="md">
-              <Button
-                size="lg"
-                color="orange"
-                radius="md"
-                onClick={() => scrollToSection("projects")}
-              >
-                Смотреть работы
-              </Button>
-
-              <Button
-                component="a"
+      <main id="top">
+        <section className="hero-spread" aria-label="Вводная информация">
+          <div className="hero-main">
+            <p className="hero-kicker mono">
+              ИНЖЕНЕРНАЯ МОНОГРАФИЯ · FULLSTACK · LINUX / DEVOPS · CCTV / IOT
+            </p>
+            <h1 className="hero-title">Ернияз Талғатұлы</h1>
+            <p className="hero-lead">
+              Fullstack-разработчик и системный инженер в Алматы. Проектирую
+              веб-приложения, self-hosted инфраструктуру и физические сети — от
+              React и Python до Docker, Headscale и систем безопасности.
+            </p>
+            <div className="hero-actions">
+              <a
                 href="https://t.me/yeeeerniyaz"
                 target="_blank"
-                size="lg"
-                variant="default"
-                radius="md"
-                leftSection={<IconBrandTelegram size={20} />}
+                rel="noopener noreferrer"
+                className="btn btn-primary"
               >
-                Написать мне
-              </Button>
-            </Group>
-
-            <Group mt={40} gap={60}>
-              <div>
-                <Text fw={900} size="2rem" c="#d9480f">
-                  3+
-                </Text>
-                <Text size="sm" c="dimmed">
-                  Года опыта
-                </Text>
-              </div>
-              <div>
-                <Text fw={900} size="2rem" c="#d9480f">
-                  15+
-                </Text>
-                <Text size="sm" c="dimmed">
-                  Проектов
-                </Text>
-              </div>
-              <div>
-                <Text fw={900} size="2rem" c="#d9480f">
-                  100%
-                </Text>
-                <Text size="sm" c="dimmed">
-                  Вовлеченность
-                </Text>
-              </div>
-            </Group>
-          </Stack>
-
-          <Box id="about" py={60}>
-            <Grid gutter={50} align="center">
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <Title order={2} mb="md">
-                  Давайте знакомиться!
-                </Title>
-                <Text c="dimmed" mb="md">
-                  Я Ернияз — разработчик из Алматы с душой инженера. Мой путь в IT начался с увлечения электроникой, сборки механизмов и создания собственных умных устройств. Я люблю, когда сложный код превращается в реальный, осязаемый продукт.
-                </Text>
-                <Text c="dimmed" mb="md">
-                  Для меня программирование — это творчество. Я с одинаковым удовольствием собираю аккуратные интерфейсы на React, пишу логику для Telegram-ботов и настраиваю серверы. Главное — чтобы это решало реальную задачу бизнеса.
-                </Text>
-
-                <Stack gap="xs" mt="lg">
-                  <Group gap="xs">
-                    <IconMapPin size={20} color="orange" />
-                    <Text fw={500}>Алматы, Казахстан</Text>
-                  </Group>
-                  <Group gap="xs">
-                    <IconUserCheck size={20} color="orange" />
-                    <Text fw={500}>Возраст: 25 лет (Год Змеи 🐍)</Text>
-                  </Group>
-                  <Group gap="xs">
-                    <IconBolt size={20} color="orange" />
-                    <Text fw={500}>Увлечения: IoT, Автомобили, Спорт</Text>
-                  </Group>
-                </Stack>
-              </Grid.Col>
-
-              <Grid.Col span={{ base: 12, md: 6 }}>
-                <Blockquote
-                  color="orange"
-                  icon={<IconQuote size={20} />}
-                  mt="xl"
-                  radius="md"
-                  p="xl"
-                >
-                  "Технологии должны работать на людей, а не наоборот. Моя цель — создавать удобные, красивые и надежные решения, которыми просто приятно пользоваться."
-                </Blockquote>
-              </Grid.Col>
-            </Grid>
-          </Box>
-
-          <Title order={2} mb="xl" mt={40}>
-            Мой Арсенал
-          </Title>
-          <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="lg">
-            {skills.map((skill) => (
-              <Paper
-                key={skill.label}
-                shadow="xs"
-                p="xl"
-                radius="md"
-                withBorder
+                Написать в Telegram →
+              </a>
+              <button
+                type="button"
+                className="btn btn-secondary mono"
+                onClick={() => handleCopy("hero-email", "yerniyaz@nrty.dev")}
               >
-                <ThemeIcon
-                  size={50}
-                  radius="md"
-                  variant="light"
-                  color={skill.color}
-                  mb="md"
-                >
-                  <skill.icon size={28} />
-                </ThemeIcon>
-                <Text fw={700} size="lg" mt="sm">
-                  {skill.label}
-                </Text>
-                <Text size="sm" c="dimmed">
-                  {skill.desc}
-                </Text>
-              </Paper>
-            ))}
-          </SimpleGrid>
-
-          <Title order={2} mb="xl" mt={100}>
-            Таймлайн
-          </Title>
-          <Timeline active={2} bulletSize={24} lineWidth={2}>
-            <Timeline.Item
-              bullet={<IconBolt size={12} />}
-              title="Инженерия & Электроника"
-            >
-              <Text c="dimmed" size="sm">
-                Начинал с работы с электродвигателями и автоматикой. Научился понимать, как системы работают на аппаратном уровне, заложив крепкий инженерный фундамент.
-              </Text>
-              <Text size="xs" mt={4}>
-                2020 - 2022
-              </Text>
-            </Timeline.Item>
-
-            <Timeline.Item
-              bullet={<IconGitBranch size={12} />}
-              title="IT & IoT Старт"
-            >
-              <Text c="dimmed" size="sm">
-                Запуск проекта умного зеркала. Глубокое погружение в Node.js, веб-технологии и администрирование Linux-серверов.
-              </Text>
-              <Text size="xs" mt={4}>
-                2023 - 2025
-              </Text>
-            </Timeline.Item>
-
-            <Timeline.Item
-              bullet={<IconDeviceMobile size={12} />}
-              title="Fullstack Разработка"
-              lineVariant="dashed"
-            >
-              <Text c="dimmed" size="sm">
-                Коммерческая разработка: создаю веб-сервисы, CRM-системы, Telegram-ботов и современные интерфейсы на React.
-              </Text>
-              <Text size="xs" mt={4}>
-                Сейчас
-              </Text>
-            </Timeline.Item>
-          </Timeline>
-
-          <div id="projects">
-            <Title order={2} mb="xl" mt={100}>
-              Избранные работы
-            </Title>
-
-            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg" mt="md">
-              {projectsData.map((project) => (
-                <Card
-                  key={project.id}
-                  shadow="sm"
-                  padding="lg"
-                  radius="md"
-                  withBorder
-                  style={{ display: "flex", flexDirection: "column" }}
-                >
-                  <Group justify="space-between" mb="sm" align="flex-start">
-                    <Group gap="sm">
-                      <ThemeIcon size={40} radius="md" variant="light" color={project.color}>
-                        <project.icon size={20} stroke={1.5} />
-                      </ThemeIcon>
-                      <Text fw={700} size="lg">
-                        {project.title}
-                      </Text>
-                    </Group>
-                    {project.isNew && (
-                      <Badge color="green" variant="light" size="sm">
-                        NEW
-                      </Badge>
-                    )}
-                  </Group>
-
-                  <Text size="sm" c="dimmed" style={{ flexGrow: 1 }} mb="md" lh={1.5}>
-                    {project.description}
-                  </Text>
-
-                  <Group gap={6} mb="md">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} color="gray" variant="outline" size="sm">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </Group>
-
-                  {project.inDevelopment ? (
-                    <Box mt="auto" w="100%">
-                      <Badge 
-                        color="gray" 
-                        variant="light" 
-                        size="lg" 
-                        w="100%" 
-                        radius="md" 
-                        style={{ textTransform: 'none', paddingTop: 8, paddingBottom: 8, height: 'auto', fontWeight: 600 }}
-                      >
-                        В разработке
-                      </Badge>
-                    </Box>
-                  ) : (
-                    <Button
-                      component="a"
-                      href={project.link}
-                      target="_blank"
-                      variant="light"
-                      color={project.color}
-                      fullWidth
-                      radius="md"
-                      mt="auto"
-                    >
-                      Смотреть проект
-                    </Button>
-                  )}
-                </Card>
-              ))}
-            </SimpleGrid>
+                {copiedKey === "hero-email" ? "Скопировано: yerniyaz@nrty.dev" : "yerniyaz@nrty.dev"}
+              </button>
+              <a
+                href="https://github.com/Yeeerniyaz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-subtle mono"
+              >
+                GitHub ↗
+              </a>
+            </div>
           </div>
-        </Container>
-      </AppShell.Main>
 
-      <Container
-        size="lg"
-        py="xl"
-        style={{ borderTop: "1px solid #333", marginTop: 80 }}
-      >
-        <Group justify="space-between">
-          <Text c="dimmed" size="sm">
-            © 2026 Yerniyaz Talgatuly.
-          </Text>
-          <Group gap={0} className="hidden sm:flex" visibleFrom="xs">
-            <ActionIcon component="a" href="https://github.com/Yeeerniyaz" target="_blank" size="lg" color="gray" variant="subtle">
-              <IconBrandGithub size={18} />
-            </ActionIcon>
-            <ActionIcon component="a" href="https://t.me/yeeeerniyaz" target="_blank" size="lg" color="gray" variant="subtle">
-              <IconBrandTelegram size={18} />
-            </ActionIcon>
-          </Group>
-        </Group>
-      </Container>
-    </AppShell>
+          <aside className="spec-rail" aria-label="Спецификация профиля">
+            <div>
+              <p className="spec-rail-label mono">ПАСПОРТ СПЕЦИАЛИСТА</p>
+              <dl className="spec-list">
+                {SPEC_RAIL.map((item) => (
+                  <div className="spec-row" key={item.key}>
+                    <dt className="spec-key mono">{item.key}</dt>
+                    <dd className="spec-val">
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mono"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        item.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <p className="spec-note">
+              Все перечисленные проекты работают в продакшене или открыты в
+              репозитории GitHub. Объединяю разработку софта и реальную
+              инженерную эксплуатацию.
+            </p>
+          </aside>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="section-header">
+            <div>
+              <p className="section-kicker mono">01 / РЕЕСТР СИСТЕМ</p>
+              <h2 className="section-title">Введённые проекты</h2>
+            </div>
+
+            <div className="filter-bar" role="tablist" aria-label="Фильтр проектов по домену">
+              {DOMAINS.map((domain) => {
+                const count =
+                  domain.id === "all"
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.domainKey === domain.id).length;
+                const isActive = activeDomain === domain.id;
+                return (
+                  <button
+                    key={domain.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`filter-btn mono${isActive ? " active" : ""}`}
+                    onClick={() => setActiveDomain(domain.id)}
+                  >
+                    <span
+                      className="swatch"
+                      style={{ background: isActive ? "#ffffff" : domain.color }}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {domain.label} [{count}]
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="ledger">
+            {visibleProjects.map((project) => {
+              const isExpanded = expandedId === project.id;
+              const dotColor = DOMAIN_COLORS[project.domainKey] || "#161614";
+              return (
+                <article className="ledger-item" key={project.id}>
+                  <div className="ledger-row">
+                    <div className="ledger-num mono">{project.index}</div>
+
+                    <div className="ledger-title-wrap">
+                      <h3 className="ledger-title">{project.title}</h3>
+                      <span className="ledger-cat mono">
+                        <span
+                          className="swatch"
+                          style={{ background: dotColor }}
+                          aria-hidden="true"
+                        />
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <div className="ledger-meta mono">
+                      <span className="ledger-year">{project.year}</span>
+                      <span
+                        className={`ledger-status${
+                          project.status === "LIVE" ? " live" : ""
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+
+                    <div className="ledger-body">
+                      <p className="ledger-summary">{project.summary}</p>
+                      {isExpanded && (
+                        <p className="ledger-arch">{project.architecture}</p>
+                      )}
+                      <div className="tag-list">
+                        {project.tags.map((tag) => (
+                          <span className="tag mono" key={tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="ledger-action">
+                      {project.href ? (
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="domain-link mono"
+                        >
+                          {project.domain} ↗
+                        </a>
+                      ) : (
+                        <span className="domain-muted mono">{project.domain}</span>
+                      )}
+
+                      <button
+                        type="button"
+                        className="details-toggle mono"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedId(isExpanded ? null : project.id)
+                        }
+                      >
+                        {isExpanded ? "Скрыть детали" : "Архитектура"}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="stack" className="section">
+          <div className="section-header">
+            <div>
+              <p className="section-kicker mono">02 / КОМПЕТЕНЦИИ</p>
+              <h2 className="section-title">Технический стек по доменам</h2>
+            </div>
+          </div>
+
+          <div className="skills-grid">
+            {SKILLS.map((skill) => (
+              <div className="skill-col" key={skill.group}>
+                <div className="skill-head">
+                  <h3 className="skill-title">{skill.group}</h3>
+                  <span className="skill-code mono">{skill.code}</span>
+                </div>
+                <div
+                  className="skill-bar"
+                  style={{ background: skill.color }}
+                  aria-hidden="true"
+                />
+                <ul className="skill-items">
+                  {skill.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="section">
+          <div className="section-header">
+            <div>
+              <p className="section-kicker mono">03 / ХРОНОЛОГИЯ</p>
+              <h2 className="section-title">Опыт работы</h2>
+            </div>
+          </div>
+
+          <div className="exp-list">
+            {EXPERIENCE.map((item) => (
+              <div className="exp-row" key={item.period}>
+                <div>
+                  <div className="exp-period mono">{item.period}</div>
+                  <div className="exp-location mono">{item.location}</div>
+                </div>
+                <div>
+                  <h3 className="exp-role">{item.role}</h3>
+                  <p className="exp-detail">{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="contacts" className="section">
+          <div className="section-header">
+            <div>
+              <p className="section-kicker mono">04 / ПРЯМАЯ СВЯЗЬ</p>
+              <h2 className="section-title">Контакты для проектов и найма</h2>
+            </div>
+          </div>
+
+          <div className="contact-grid">
+            {CONTACTS.map((contact) => (
+              <div className="contact-cell" key={contact.id}>
+                <div>
+                  <div className="contact-label mono">{contact.label}</div>
+                  <div className="contact-value mono">{contact.value}</div>
+                </div>
+
+                <div className="contact-actions">
+                  {contact.copyValue && (
+                    <button
+                      type="button"
+                      className="contact-btn mono"
+                      onClick={() => handleCopy(contact.id, contact.copyValue)}
+                    >
+                      {copiedKey === contact.id ? "Скопировано" : "Копировать"}
+                    </button>
+                  )}
+                  <a
+                    href={contact.href}
+                    target={contact.id === "email" ? undefined : "_blank"}
+                    rel={contact.id === "email" ? undefined : "noopener noreferrer"}
+                    className="contact-btn primary mono"
+                  >
+                    {contact.actionText} ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer mono">
+        <div>© 2026 Ернияз Талғатұлы · NRTY (Network &amp; Remote Tech by Yerniyaz)</div>
+        <div className="footer-links">
+          <a href="https://nrty.dev" target="_blank" rel="noopener noreferrer">
+            nrty.dev
+          </a>
+          <a href="https://castbox.nrty.dev" target="_blank" rel="noopener noreferrer">
+            castbox.nrty.dev
+          </a>
+          <a href="https://procam.nrty.dev" target="_blank" rel="noopener noreferrer">
+            procam.nrty.dev
+          </a>
+          <a href="https://banners.nrty.dev" target="_blank" rel="noopener noreferrer">
+            banners.nrty.dev
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }
-
-export default App;
