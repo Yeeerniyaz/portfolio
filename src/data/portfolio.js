@@ -73,7 +73,7 @@ export const CONTENT = {
           year: "2026",
           status: "LIVE",
           summary:
-            "Собственный сервис удалённого доступа для Windows, Linux и Android. Self-hosted инфраструктура на Ubuntu, Docker, Nginx, Headscale mesh-сети и Cloudflare Tunnel.",
+            "Собственный сервис удалённого доступа для Windows, macOS, Linux и Android. Self-hosted инфраструктура на Ubuntu, Docker, Nginx, Headscale mesh-сети и Cloudflare Tunnel.",
           architecture:
             "Независимый relay и rendezvous-сервер, приватная mesh-сеть на Headscale, автоматическая генерация PDF-инструкций и рассылка через корпоративный SMTP.",
           tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
@@ -340,7 +340,7 @@ export const CONTENT = {
           year: "2026",
           status: "LIVE",
           summary:
-            "Windows, Linux және Android үшін меншікті қашықтан басқару сервисі. Ubuntu, Docker, Nginx, Headscale mesh-желісі және Cloudflare Tunnel негізіндегі self-hosted инфрақұрылым.",
+            "Windows, macOS, Linux және Android үшін меншікті қашықтан басқару сервисі. Ubuntu, Docker, Nginx, Headscale mesh-желісі және Cloudflare Tunnel негізіндегі self-hosted инфрақұрылым.",
           architecture:
             "Тәуелсіз relay және rendezvous сервері, Headscale негізіндегі жеке mesh-желі, PDF-нұсқаулықтарды автоматты генерациялау және корпоративтік SMTP арқылы жіберу.",
           tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
@@ -607,7 +607,7 @@ export const CONTENT = {
           year: "2026",
           status: "LIVE",
           summary:
-            "Self-hosted remote desktop platform for Windows, Linux, and Android. Built on Ubuntu, Docker, Nginx, Headscale mesh networking, and Cloudflare Tunnel.",
+            "Self-hosted remote desktop platform for Windows, macOS, Linux, and Android. Built on Ubuntu, Docker, Nginx, Headscale mesh networking, and Cloudflare Tunnel.",
           architecture:
             "Independent relay and rendezvous servers, private Headscale mesh network, automated PDF onboarding guides, and corporate SMTP delivery.",
           tags: ["Docker", "Nginx", "Headscale", "Linux", "Python"],
