@@ -278,7 +278,7 @@ export const CONTENT = {
       ],
     },
     footer: {
-      copy: "© 2026 Ернияз Талғатұлы · NRTY (Network & Remote Tech by Yerniyaz)",
+      copy: "© 2026 ИП «Талғатұлы» (ИИН 010219501073) · Ернияз Талғатұлы · WorkBox / NRTY · г. Алматы, ул. Дархан, д. 27",
     },
   },
 
@@ -545,7 +545,7 @@ export const CONTENT = {
       ],
     },
     footer: {
-      copy: "© 2026 Ернияз Талғатұлы · NRTY (Network & Remote Tech by Yerniyaz)",
+      copy: "© 2026 ЖК «Талғатұлы» (ЖСН 010219501073) · Ернияз Талғатұлы · WorkBox / NRTY · Алматы қ., Дархан көш., 27",
     },
   },
 
@@ -812,7 +812,7 @@ export const CONTENT = {
       ],
     },
     footer: {
-      copy: "© 2026 Yerniyaz Talgatuly · NRTY (Network & Remote Tech by Yerniyaz)",
+      copy: "© 2026 IP Talgatuly (IIN 010219501073) · Yerniyaz Talgatuly · WorkBox / NRTY · 27 Darkhan st., Almaty 050047",
     },
   },
 };
